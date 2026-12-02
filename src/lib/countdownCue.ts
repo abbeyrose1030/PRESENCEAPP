@@ -27,12 +27,18 @@ export function armCountdownCue() {
   unlocked = true
 }
 
-export function countdownCue() {
-  if (typeof navigator.vibrate === 'function') navigator.vibrate(12)
+function prepare() {
   const context = audioContext()
-  if (!context) return
+  if (!context) return null
   playThroughSpeaker()
   if (context.state === 'suspended') void context.resume()
+  return context
+}
+
+export function countdownCue() {
+  if (typeof navigator.vibrate === 'function') navigator.vibrate(12)
+  const context = prepare()
+  if (!context) return
   const now = context.currentTime
   const osc = context.createOscillator()
   const gain = context.createGain()
@@ -46,6 +52,36 @@ export function countdownCue() {
   gain.connect(context.destination)
   osc.start(now)
   osc.stop(now + 0.08)
+}
+
+export function bellDing() {
+  if (typeof navigator.vibrate === 'function') navigator.vibrate(18)
+  const context = prepare()
+  if (!context) return
+  const now = context.currentTime
+  const partials = [
+    { freq: 880, level: 0.16, decay: 0.95 },
+    { freq: 1320, level: 0.07, decay: 0.75 },
+    { freq: 1760, level: 0.035, decay: 0.5 },
+  ]
+  for (const partial of partials) {
+    const osc = context.createOscillator()
+    const gain = context.createGain()
+    osc.type = 'sine'
+    osc.frequency.value = partial.freq
+    gain.gain.setValueAtTime(0.0001, now)
+    gain.gain.exponentialRampToValueAtTime(partial.level, now + 0.012)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + partial.decay)
+    osc.connect(gain)
+    gain.connect(context.destination)
+    osc.start(now)
+    osc.stop(now + partial.decay)
+  }
+}
+
+export function cueForSecond(second: number) {
+  if (second === 1) bellDing()
+  else countdownCue()
 }
 
 export function listenForCueUnlock() {

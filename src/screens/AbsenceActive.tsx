@@ -4,7 +4,7 @@ import { Copy } from '../edit/Copy.tsx'
 import { Editable } from '../edit/Editable.tsx'
 import { useEditMode } from '../edit/EditModeContext.tsx'
 import { useNav } from '../nav/NavContext.tsx'
-import { countdownCue } from '../lib/countdownCue.ts'
+import { cueForSecond } from '../lib/countdownCue.ts'
 import { asClock } from '../lib/presence.ts'
 import { Screen } from '../components/Screen.tsx'
 import { Wordmark } from '../shell/Wordmark.tsx'
@@ -20,6 +20,7 @@ export function AbsenceActive() {
   const [phase, setPhase] = useState<Phase>('run')
   const [motion, setMotion] = useState(motionKind)
   const sawDown = useRef(false)
+  const cueRef = useRef(-1)
   const needsMotion = motion === 'ask'
   const fallback = motion === 'none'
 
@@ -35,10 +36,13 @@ export function AbsenceActive() {
   useEffect(() => {
     if (editing || phase !== 'run') return
     const id = window.setInterval(() => {
-      countdownCue()
       setLeft((current) => {
-        if (reversed) return current + 1
-        return Math.max(0, current - 1)
+        const next = reversed ? current + 1 : Math.max(0, current - 1)
+        if (cueRef.current !== next) {
+          cueRef.current = next
+          cueForSecond(next)
+        }
+        return next
       })
     }, 1000)
     return () => window.clearInterval(id)

@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useContent } from '../content/ContentContext.tsx'
 import { Editable } from '../edit/Editable.tsx'
 import { useEditMode } from '../edit/EditModeContext.tsx'
 import { useNav } from '../nav/NavContext.tsx'
 import { Action, Screen } from '../components/Screen.tsx'
-import { countdownCue } from '../lib/countdownCue.ts'
+import { cueForSecond } from '../lib/countdownCue.ts'
 import { Wordmark } from '../shell/Wordmark.tsx'
 
 export function Baseline() {
@@ -17,6 +17,7 @@ export function Baseline() {
   const budget = steps[step]?.seconds ?? 0
   const shown = Math.min(left, budget)
   const done = step >= steps.length
+  const cueRef = useRef(-1)
 
   if (!editing && !done && shown <= 0) {
     const next = step + 1
@@ -27,8 +28,14 @@ export function Baseline() {
   useEffect(() => {
     if (editing || done) return
     const id = window.setInterval(() => {
-      countdownCue()
-      setLeft((current) => Math.max(0, Math.min(current, budget) - 1))
+      setLeft((current) => {
+        const next = Math.max(0, Math.min(current, budget) - 1)
+        if (cueRef.current !== next) {
+          cueRef.current = next
+          cueForSecond(next)
+        }
+        return next
+      })
     }, 1000)
     return () => window.clearInterval(id)
   }, [editing, done, budget])
