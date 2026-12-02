@@ -11,6 +11,9 @@ import './styles/shell.css'
 import './styles/screens.css'
 import './styles/edit.css'
 import App from './App.tsx'
+import { listenForCueUnlock } from './lib/countdownCue.ts'
+
+listenForCueUnlock()
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing #root')

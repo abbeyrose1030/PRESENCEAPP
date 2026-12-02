@@ -4,6 +4,7 @@ import { Editable } from '../edit/Editable.tsx'
 import { useEditMode } from '../edit/EditModeContext.tsx'
 import { useNav } from '../nav/NavContext.tsx'
 import { Action, Screen } from '../components/Screen.tsx'
+import { countdownCue } from '../lib/countdownCue.ts'
 import { Wordmark } from '../shell/Wordmark.tsx'
 
 export function Baseline() {
@@ -26,6 +27,7 @@ export function Baseline() {
   useEffect(() => {
     if (editing || done) return
     const id = window.setInterval(() => {
+      countdownCue()
       setLeft((current) => Math.max(0, Math.min(current, budget) - 1))
     }, 1000)
     return () => window.clearInterval(id)
