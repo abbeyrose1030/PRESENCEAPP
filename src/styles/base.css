@@ -1,0 +1,122 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font);
+  color: var(--graphite);
+  background:
+    radial-gradient(120% 70% at 50% 18%, var(--silver-1), transparent 58%),
+    var(--paper);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: var(--noise);
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+p,
+h1,
+h2 {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--silver-3);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--silver-5);
+  outline-offset: 2px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver-5);
+}
+
+.numeral {
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+
+.metal {
+  background: var(--chrome-gradient);
+  box-shadow: var(--shadow-soft), var(--bevel);
+  border-radius: var(--radius-small);
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.metal:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-press), var(--bevel);
+}
+
+.press {
+  transition: transform var(--duration) var(--ease);
+}
+
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}

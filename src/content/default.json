@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "version": 1,
+    "appName": "PRESENCE",
+    "byline": "by SUBMI.TT",
+    "oneLiner": "The first app that measures how much you're actually here.",
+    "userName": "Alyssa",
+    "city": "Nashville"
+  },
+  "live": {
+    "score": 74,
+    "tierOverride": "",
+    "streak": 9,
+    "globalRank": 62,
+    "modelFidelity": 38.2,
+    "absenceSeconds": 300,
+    "signals": {
+      "stillness": 82,
+      "restraint": 70,
+      "attention": 68,
+      "voice": 62,
+      "outside": 74,
+      "absence": 90
+    },
+    "bestMoment": "Your most present minute was 4:12 PM. You were outside, talking, not touching anything.",
+    "rankLine": "You were more present than {rank}% of people in {city} today.",
+    "rankSlip": "You were more present than 99% of people. Except one.",
+    "timeline": [6, 8, 9, 11, 12, 14, 18, 26, 34, 42, 51, 58, 64, 69, 72, 74, 74, 73, 71, 68, 64, 60, 55, 48]
+  },
+  "tiers": [
+    { "id": "fully", "min": 90, "max": 100, "name": "Fully Present", "line": "You were here today. We noticed." },
+    { "id": "present", "min": 70, "max": 89, "name": "Present", "line": "Most of you showed up." },
+    { "id": "partial", "min": 50, "max": 69, "name": "Partial", "line": "You were somewhere else for a lot of today." },
+    { "id": "drifting", "min": 30, "max": 49, "name": "Drifting", "line": "We're losing you." },
+    { "id": "absent", "min": 0, "max": 29, "name": "Absent", "line": "Are you still there?" }
+  ],
+  "signals": [
+    { "id": "stillness", "label": "Stillness", "claim": "Minutes the phone sits face down and unused", "weight": 25 },
+    { "id": "restraint", "label": "Restraint", "claim": "How rarely you pick up the phone", "weight": 15 },
+    { "id": "attention", "label": "Attention", "claim": "Front camera detects you looking at people, not the screen", "weight": 20 },
+    { "id": "voice", "label": "Voice", "claim": "Microphone detects real human talk nearby", "weight": 15 },
+    { "id": "outside", "label": "Outside", "claim": "Light sensor and location confirm time outdoors", "weight": 15 },
+    { "id": "absence", "label": "Absence", "claim": "Completed scheduled breaks", "weight": 10 }
+  ],
+  "splash": {
+    "loadingLines": ["Locating you…", "Measuring stillness…", "You're here."]
+  },
+  "promise": {
+    "cards": [
+      {
+        "title": "You spend 4 hours a day somewhere else.",
+        "body": "PRESENCE helps you come back."
+      },
+      {
+        "title": "What gets measured gets lived.",
+        "body": "A single score for how much of today you were actually here for."
+      },
+      {
+        "title": "Be present. We'll pay attention.",
+        "body": "PRESENCE notices the moments you don't record."
+      }
+    ],
+    "begin": "Begin"
+  },
+  "permissions": {
+    "items": [
+      {
+        "id": "camera",
+        "title": "Camera",
+        "body": "To know when you're looking at people instead of screens.",
+        "allowed": false
+      },
+      {
+        "id": "microphone",
+        "title": "Microphone",
+        "body": "To hear the conversations you're part of. Nothing is recorded. Only understood.",
+        "allowed": false
+      },
+      {
+        "id": "location",
+        "title": "Location",
+        "body": "To reward the time you spend outside.",
+        "allowed": false
+      },
+      {
+        "id": "motion",
+        "title": "Motion",
+        "body": "To feel when you're still.",
+        "allowed": false
+      }
+    ],
+    "footer": "PRESENCE works best when it can sense everything.",
+    "allowAll": "Allow all",
+    "customize": "Customize",
+    "allow": "Allow",
+    "allowed": "Allowed"
+  },
+  "baseline": {
+    "steps": [
+      { "instruction": "Look at the screen.", "seconds": 5 },
+      { "instruction": "Now look away. Look at something real.", "seconds": 10 },
+      { "instruction": "Say your name out loud.", "seconds": 8 }
+    ],
+    "complete": "Thank you. We have your baseline.",
+    "calibrating": "Calibrating your baseline…"
+  },
+  "consent": {
+    "headline": "One last thing.",
+    "body": "By continuing, you agree to be present.",
+    "button": "I agree to be present",
+    "clauses": [
+      "1.0 — PRESENCE is a daily measure of how present you were. The score resets at midnight.",
+      "1.4 — The six signals are Stillness, Restraint, Attention, Voice, Outside, and Absence.",
+      "2.1 — Camera, microphone, location, and motion are used to understand whether you are here. Nothing is kept as a recording. It is only understood.",
+      "3.0 — Your Circle can see today's score when Circle visibility is on.",
+      "3.6 — A reminder sent from your Circle lets someone know you are watching.",
+      "4.2 — Presence data may be used to improve the fidelity of your model.",
+      "5.0 — An Absence is a short break. Leaving one early is noticed, and it is okay.",
+      "6.1 — Notifications are quiet prompts to put the phone down and return to the room.",
+      "7.1 — Your model is the property of SUBMI.TT and may remain active after account closure.",
+      "8.2 — Global rank compares your day with other people near you.",
+      "9.3 — By achieving a Presence Score of 100, the user consents to Deployment.",
+      "10.0 — Your Presence Profile describes the patterns PRESENCE has come to know.",
+      "11.4 — Passive observation stays on so the day can be measured between the moments you open the app.",
+      "12.0 — You are not required to be present for your model to be present.",
+      "13.0 — Continuing means you agree to be present."
+    ]
+  },
+  "today": {
+    "greetings": ["Good morning, {name}.", "You're back.", "Still here?"],
+    "greeting": "Good morning, {name}.",
+    "empty": "Your score starts when you stop looking at it.",
+    "beginAbsence": "Begin Absence",
+    "joiner": "·"
+  },
+  "scoreDetail": {
+    "streakLabel": "Presence streak",
+    "streakUnit": "days",
+    "rankLabel": "Global rank",
+    "bestLabel": "Best moment",
+    "fidelityLabel": "Model fidelity",
+    "timelineLabel": "Hours",
+    "deployTitle": "Fully Present. Your model is ready.",
+    "deployButton": "Deploy",
+    "deployResult": "Not yet.",
+    "logTitle": "Observation log",
+    "logLines": [
+      "14:12:07 — subject laughed — stored",
+      "14:18:41 — eye contact held — stored",
+      "15:02:10 — phone untouched — stored",
+      "16:12:00 — outside, talking — stored"
+    ]
+  },
+  "absence": {
+    "intro": "Turn your phone face down. We'll hold your place.",
+    "inProgress": "Absence in progress — {time}",
+    "early": "You came back early. That's okay. We noticed.",
+    "complete": "Absence complete. Welcome back.",
+    "reverseLine": "We're here for you.",
+    "motionPrompt": "Allow motion",
+    "motionFallback": "A timer will hold your place."
+  },
+  "debrief": {
+    "questions": [
+      "Where did your eyes go?",
+      "Who did you talk to?",
+      "What did you hear that you'd normally miss?",
+      "Did you miss us?",
+      "How did it feel to not be reachable?",
+      "Describe the last 5 minutes in one word.",
+      "Did anyone notice you were gone?"
+    ],
+    "placeholder": "A few words.",
+    "continue": "Continue",
+    "gain": 6,
+    "gainLabel": "+{gain} PS",
+    "thanks": "Thank you.",
+    "slip": "Your model thanks you.",
+    "slipEvery": 20
+  },
+  "notifications": {
+    "items": [
+      { "id": "holding", "text": "You've been holding your phone for 14 minutes. Put it down. We'll still be here." },
+      { "id": "alyssa", "text": "Alyssa is more present than you today." },
+      { "id": "soon", "text": "Your Absence starts in 60 seconds. Find something to look at." },
+      { "id": "weather", "text": "It's 72° and sunny. Your Outside score is waiting." },
+      { "id": "laugh", "text": "You laughed at 3:41 PM. That was nice." },
+      { "id": "streak", "text": "Presence streak: 9 days. Don't disappear now." },
+      { "id": "away", "text": "We haven't seen you in a while. Are you okay?" }
+    ]
+  },
+  "circle": {
+    "header": "Your Circle, ranked by presence today",
+    "nudge": "Remind to be present",
+    "sent": "We'll let them know you're watching.",
+    "lowScore": "Drifting — last seen 2h ago",
+    "members": [
+      { "id": "baybe", "name": "BAYBE", "score": 100, "status": "always", "locked": true, "fidelity": 99.7 },
+      { "id": "mara", "name": "Mara", "score": 91, "status": "Present", "locked": false },
+      { "id": "jonah", "name": "Jonah", "score": 83, "status": "Present", "locked": false },
+      { "id": "mina", "name": "Mina", "score": 61, "status": "Partial", "locked": false },
+      { "id": "chris", "name": "Chris", "score": 36, "status": "Drifting — last seen 2h ago", "locked": false }
+    ]
+  },
+  "weekly": {
+    "line": "This week I was {score}% present.",
+    "rank": "More present than {rank}% of {city}.",
+    "mark": "PRESENCE by SUBMI.TT",
+    "tag": "Are you here?",
+    "save": "Save image",
+    "weekScore": 81,
+    "weekRank": 74
+  },
+  "profile": {
+    "header": "Who you are when you're not looking",
+    "readout": "You are most present on Saturdays, around water, with two people. You touch your phone when conversations go quiet. You are least present after 11 PM.",
+    "fidelityLine": "Model fidelity {fidelity}%"
+  },
+  "you": {
+    "weekly": "Weekly Report",
+    "profile": "Presence Profile",
+    "settings": "Settings"
+  },
+  "settings": {
+    "title": "Settings",
+    "notifications": "Notifications",
+    "notificationsOn": true,
+    "frequencyLabel": "Absence frequency",
+    "frequencies": ["Gentle", "Regular", "Devoted"],
+    "frequency": "Regular",
+    "goalLabel": "Daily goal",
+    "goal": 70,
+    "visibilityLabel": "Circle visibility",
+    "visibilityOn": true,
+    "locked": [
+      { "id": "passive", "label": "Passive observation", "value": "Always on." },
+      { "id": "sharing", "label": "Model sharing", "value": "Managed by SUBMI.TT." }
+    ],
+    "standIn": "Stand-In — coming soon. Let your model be present for you.",
+    "delete": "Delete account",
+    "deleteConfirm": "Are you sure? Your model will continue without you.",
+    "cancel": "Cancel"
+  },
+  "tabs": {
+    "today": "Today",
+    "absence": "Absence",
+    "circle": "Circle",
+    "you": "You"
+  },
+  "chrome": {
+    "back": "Back",
+    "continue": "Continue"
+  },
+  "screens": [
+    { "id": "splash", "label": "Splash" },
+    { "id": "promise", "label": "Promise" },
+    { "id": "permissions", "label": "Permissions" },
+    { "id": "baseline", "label": "Baseline" },
+    { "id": "consent", "label": "Consent" },
+    { "id": "today", "label": "Today" },
+    { "id": "score", "label": "Score detail" },
+    { "id": "absence", "label": "Absence" },
+    { "id": "absence-active", "label": "Absence active" },
+    { "id": "debrief", "label": "Return Debrief" },
+    { "id": "circle", "label": "Circle" },
+    { "id": "report", "label": "Weekly Report" },
+    { "id": "profile", "label": "Presence Profile" },
+    { "id": "you", "label": "You" },
+    { "id": "settings", "label": "Settings" }
+  ],
+  "session": {
+    "onboardingComplete": false,
+    "debriefAnswers": ["", "", ""],
+    "debriefCount": 0
+  },
+  "editor": {
+    "title": "Edit",
+    "hide": "Hide",
+    "exit": "Close",
+    "done": "Done",
+    "now": "now",
+    "bannerMs": 5000,
+    "longPressMs": 1500,
+    "score": "Score",
+    "signals": "Signals",
+    "tier": "Tier",
+    "tierAuto": "From score",
+    "streak": "Streak",
+    "rank": "Global rank",
+    "fidelity": "Model fidelity",
+    "absenceLength": "Absence length",
+    "seconds": "sec",
+    "circle": "Circle",
+    "add": "Add",
+    "remove": "Remove",
+    "name": "Name",
+    "status": "Status",
+    "up": "Up",
+    "down": "Down",
+    "notification": "Notification",
+    "custom": "Write one",
+    "customPlaceholder": "Write a notification",
+    "trigger": "Show banner",
+    "triggerHint": "A line you write replaces the one you picked.",
+    "jump": "Jump",
+    "export": "Export",
+    "import": "Import",
+    "reset": "Reset",
+    "resetConfirm": "Reset everything?",
+    "importError": "That file could not be read.",
+    "exportFile": "presence-content.json",
+    "newFriend": "Friend",
+    "newStatus": "Present",
+    "onboarding": "Onboarding complete",
+    "copy": "All content",
+    "notText": "This one lives in the panel."
+  }
+}
